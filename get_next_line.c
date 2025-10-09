@@ -6,7 +6,7 @@
 /*   By: sreffers <sreffers@student.42madrid.c>     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/08 15:03:00 by sreffers          #+#    #+#             */
-/*   Updated: 2025/10/08 15:18:16 by sreffers         ###   ########.fr       */
+/*   Updated: 2025/10/09 12:54:39 by sreffers         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -86,20 +86,25 @@ char	*get_next_line(int fd)
 	stash = update_stash(stash);
 	return (line);
 }
+
 // #include <stdio.h>
 
 // int main()
 // {
 // 	int		fd;
-// 	//char	*line;
+// 	char	*line;
 
 // 	fd = open("test.txt", O_RDONLY);
 // 	if(fd == -1)
 // 		return 1;
-// 	printf("%s",get_next_line(fd));
-// 	printf("%s",get_next_line(fd));
-// 	printf("%s",get_next_line(fd));
-
+// 	while(1)
+// 	{
+// 		line = get_next_line(fd);
+// 		if(!line)
+// 			return 0;
+// 		printf("%s", line);
+// 		free(line);
+// 	}
 // 	/*while((line = ft_get_next_line(fd)) != NULL)
 // 	{
 // 		printf("%s",line);

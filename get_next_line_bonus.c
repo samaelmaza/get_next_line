@@ -6,7 +6,7 @@
 /*   By: sreffers <sreffers@student.42madrid.c>     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/08 16:00:38 by sreffers          #+#    #+#             */
-/*   Updated: 2025/10/08 16:01:32 by sreffers         ###   ########.fr       */
+/*   Updated: 2025/10/09 14:06:13 by sreffers         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -74,16 +74,16 @@ static char	*update_stash(char *stash)
 
 char	*get_next_line(int fd)
 {
-	static char	*stash;
+	static char	*stash[1024];
 	char		*line;
 
 	if (fd < 0 || BUFFER_SIZE <= 0)
 		return (NULL);
-	stash = read_and_stash(fd, stash);
-	if (!stash)
+	stash[fd] = read_and_stash(fd, stash[fd]);
+	if (!stash[fd])
 		return (NULL);
-	line = extract_line(stash);
-	stash = update_stash(stash);
+	line = extract_line(stash[fd]);
+	stash[fd] = update_stash(stash[fd]);
 	return (line);
 }
 
@@ -92,15 +92,19 @@ char	*get_next_line(int fd)
 // int main()
 // {
 // 	int		fd;
-// 	//char	*line;
+// 	char	*line;
 
 // 	fd = open("test.txt", O_RDONLY);
 // 	if(fd == -1)
 // 		return 1;
-// 	printf("%s",get_next_line(fd));
-// 	printf("%s",get_next_line(fd));
-// 	printf("%s",get_next_line(fd));
-
+// 	while(1)
+// 	{
+// 		line = get_next_line(fd);
+// 		if(!line)
+// 			return NULL;
+// 		printf("%s", line);
+// 		free(line);
+// 	}
 // 	/*while((line = ft_get_next_line(fd)) != NULL)
 // 	{
 // 		printf("%s",line);
