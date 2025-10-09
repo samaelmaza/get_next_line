@@ -6,7 +6,7 @@
 /*   By: sreffers <sreffers@student.42madrid.c>     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/08 15:03:00 by sreffers          #+#    #+#             */
-/*   Updated: 2025/10/09 12:54:39 by sreffers         ###   ########.fr       */
+/*   Updated: 2025/10/09 14:56:49 by sreffers         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -27,6 +27,8 @@ static char	*read_and_stash(int fd, char *stash)
 		bytes = read(fd, buffer, BUFFER_SIZE);
 		if (bytes < 0)
 			return (free(stash), free(buffer), NULL);
+		if (bytes == 0)
+			break ;
 		buffer[bytes] = '\0';
 		tmp = ft_strjoin(stash, buffer);
 		free(stash);
